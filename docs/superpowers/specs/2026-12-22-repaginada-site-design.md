@@ -79,3 +79,10 @@ escondidas. Não há testes automatizados hoje e não serão criados.
 ## Fica a critério de quem constrói
 Nomes de componentes, espaçamentos, como fazer a ampliação das fotos (sem
 biblioteca se possível) e a redação de textos curtos de interface.
+
+## Decisões tomadas na revisão (minhas, pode mudar)
+- O que o site já afirma ("Desde 2023", equipamentos, textos do duo e os três
+  shows) é real e continua. A regra de não inventar vale para conteúdo novo.
+- O atalho de WhatsApp do DJ Cleo abaixo do formulário continua.
+- Cada show tem data completa; o site separa próximos e realizados sozinho e
+  mostra mês e ano.
