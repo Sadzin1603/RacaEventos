@@ -17,7 +17,7 @@ export default function Abertura() {
           )}
         </div>
         <div className="flex flex-col justify-center px-5 py-12 md:px-8 lg:pl-16">
-          <img src={logo} alt="RACA Eventos" className="mb-10 w-full max-w-md" />
+          <img src={logo} alt="RACA Eventos" className="mb-10 hidden w-full max-w-md md:block" />
           <h1 className="mb-5 text-2xl leading-snug lg:text-3xl">Cleo e Ruzão tocando na sua festa</h1>
           <p className="mb-9 max-w-md text-lg leading-relaxed text-cinza">
             DJs de São Paulo para casamentos, festas privadas e eventos de empresa.
