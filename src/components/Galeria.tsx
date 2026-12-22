@@ -5,7 +5,7 @@ function Video({ id, titulo }: { id: string; titulo: string }) {
   const [tocando, setTocando] = useState(false)
   const classe = 'aspect-video w-full'
   if (tocando)
-    return <iframe className={classe} src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} title={titulo} allow="autoplay; fullscreen; encrypted-media" />
+    return <iframe ref={el => el?.focus()} className={classe} src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} title={titulo} allow="autoplay; fullscreen; encrypted-media" />
   return (
     <button type="button" onClick={() => setTocando(true)} className={`relative block cursor-pointer ${classe}`}>
       <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="size-full object-cover" />
@@ -23,7 +23,7 @@ export default function Galeria() {
       <h2 className="titulo">Na pista</h2>
       <div className="columns-2 gap-3 md:columns-3">
         {GALERIA.map(m => (
-          <div key={m.tipo === 'foto' ? m.src : m.id} className="mb-3 break-inside-avoid">
+          <div key={m.tipo === 'foto' ? m.src : m.id} className={`mb-3 break-inside-avoid ${m.tipo === 'youtube' ? '[column-span:all]' : ''}`}>
             {m.tipo === 'youtube' ? (
               <Video id={m.id} titulo={m.titulo} />
             ) : (
