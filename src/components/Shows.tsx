@@ -5,16 +5,18 @@ function Lista({ titulo, shows }: { titulo: string; shows: Show[] }) {
   if (!shows.length) return null
   return (
     <div className="mb-14 last:mb-0">
-      <h2 className="titulo">{titulo}</h2>
-      <ul className="divide-y divide-linha border-y border-linha">
+      <h2 className="titulo" data-revelar>{titulo}</h2>
+      <ul className="grid gap-4">
         {shows.map(s => (
-          <li key={s.nome + s.data} className="grid gap-1 py-6 md:grid-cols-[9rem_1fr_auto] md:items-baseline md:gap-8">
-            <time dateTime={s.data} className="font-medium text-verde">{formatarData(s.data)}</time>
+          <li key={s.nome + s.data} data-revelar>
+            <div className="vidro grid gap-1 p-6 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8">
+            <time dateTime={s.data} className="degrade justify-self-start font-titulo">{formatarData(s.data)}</time>
             <div>
               <h3 className="text-lg">{s.nome}</h3>
               <p className="text-cinza">{s.estilo}</p>
             </div>
             <p className="text-cinza">{s.local}</p>
+            </div>
           </li>
         ))}
       </ul>

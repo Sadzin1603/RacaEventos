@@ -21,16 +21,18 @@ const DJS = [
 export default function Duo() {
   return (
     <section id="sobre" className="secao">
-      <h2 className="titulo">Dois DJs, uma pista só</h2>
-      <p className="-mt-6 mb-10 text-lg text-cinza">Juntos desde 2023. Raça nos une na pista.</p>
+      <h2 className="titulo" data-revelar>Dois DJs, <span className="degrade">uma pista só</span></h2>
+      <p className="-mt-6 mb-10 text-lg text-cinza">Juntos desde 2023.</p>
       <div className="grid gap-10 md:grid-cols-2 md:gap-6">
         {DJS.map(dj => (
-          <article key={dj.nome}>
-            <img src={dj.foto} alt={`${dj.nome} tocando`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
-            <h3 className="mt-5 text-xl">{dj.nome}</h3>
-            <p className="mt-2 font-medium">{dj.frase}</p>
-            <p className="mt-2 max-w-prose leading-relaxed text-cinza">{dj.texto}</p>
-            <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block underline underline-offset-4">@{dj.instagram}</a>
+          <article key={dj.nome} className="foto group aspect-[3/4]" data-revelar>
+            <img src={dj.foto} alt={`${dj.nome} tocando`} loading="lazy" className="size-full object-cover object-top" />
+            <div className="absolute inset-0 z-10 flex flex-col justify-end bg-linear-to-t from-preto via-preto/45 to-transparent p-6 md:p-8">
+              <h3 className="text-2xl md:text-3xl">{dj.nome}</h3>
+              <p className="degrade mt-2 self-start font-bold">{dj.frase}</p>
+              <p className="mt-2 max-w-prose leading-relaxed text-white/75">{dj.texto}</p>
+              <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="mt-3 self-start underline underline-offset-4">@{dj.instagram}</a>
+            </div>
           </article>
         ))}
       </div>

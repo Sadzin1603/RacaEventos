@@ -1,5 +1,8 @@
+import { useRevelar } from './lib/efeitos'
 import Abertura from './components/Abertura'
 import Cabecalho from './components/Cabecalho'
+import Faixas from './components/Faixas'
+import Palco from './components/Palco'
 import Depoimentos from './components/Depoimentos'
 import Duo from './components/Duo'
 import Galeria from './components/Galeria'
@@ -14,6 +17,7 @@ import { SET } from './content/site'
 import { SHOWS } from './content/shows'
 
 export default function App() {
+  useRevelar()
   // O menu só aponta para seções que existem
   const links = [
     GALERIA.length && { id: 'galeria', texto: 'Galeria' },
@@ -28,8 +32,10 @@ export default function App() {
       <Cabecalho links={links} />
       <main>
         <Abertura />
+        <Faixas />
         {GALERIA.length > 0 && <Galeria />}
         <Duo />
+        <Palco />
         <Servicos />
         {SHOWS.length > 0 && <Shows />}
         {DEPOIMENTOS.length > 0 && <Depoimentos />}

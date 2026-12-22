@@ -20,14 +20,14 @@ export default function Galeria() {
 
   return (
     <section id="galeria" className="secao">
-      <h2 className="titulo">Na pista</h2>
+      <h2 className="titulo" data-revelar>Na <span className="degrade">pista</span></h2>
       <div className="columns-2 gap-3 md:columns-3">
-        {GALERIA.map(m => (
-          <div key={m.tipo === 'foto' ? m.src : m.id} className={`mb-3 break-inside-avoid ${m.tipo === 'youtube' ? '[column-span:all]' : ''}`}>
+        {GALERIA.map((m, i) => (
+          <div key={m.tipo === 'foto' ? m.src : m.id} className={`mb-3 break-inside-avoid ${m.tipo === 'youtube' ? '[column-span:all]' : ''}`} data-revelar style={{ '--atraso': `${(i % 3) * 0.12}s` } as React.CSSProperties}>
             {m.tipo === 'youtube' ? (
               <Video id={m.id} titulo={m.titulo} />
             ) : (
-              <button type="button" className="block w-full cursor-zoom-in" onClick={() => { setAberta(m); janela.current?.showModal() }}>
+              <button type="button" className="foto block w-full cursor-zoom-in" onClick={() => { setAberta(m); janela.current?.showModal() }}>
                 <img src={m.src} alt={m.alt} loading="lazy" className="w-full" />
               </button>
             )}

@@ -23,10 +23,13 @@ export default function Orcamento() {
   }
 
   return (
-    <section id="agende" className="secao max-w-3xl!">
-      <h2 className="titulo">Peça seu orçamento</h2>
+    <section id="agende" className="relative overflow-hidden">
+      <div aria-hidden className="luz left-0 top-20 size-96 bg-azul/35" />
+      <div aria-hidden className="luz bottom-10 right-0 size-80 bg-verde/25 [animation-delay:-4s]" />
+      <div className="secao relative max-w-3xl!">
+      <h2 className="titulo" data-revelar>Peça seu <span className="degrade">orçamento</span></h2>
       <p className="-mt-6 mb-8 text-lg text-cinza">A mensagem sai pronta no WhatsApp. É só enviar.</p>
-      <form onSubmit={enviar} className="grid gap-4 md:grid-cols-2">
+      <form onSubmit={enviar} data-revelar className="grid gap-4 rounded-3xl border border-white/10 bg-preto/60 p-5 backdrop-blur-md md:grid-cols-2 md:p-8">
         <label>Nome<input {...campo('nome')} required autoComplete="name" /></label>
         <label>E-mail<input {...campo('email')} type="email" required autoComplete="email" /></label>
         <label>Tipo de evento
@@ -45,6 +48,7 @@ export default function Orcamento() {
         Prefere conversar direto?{' '}
         <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="text-branco underline underline-offset-4">Fale com o DJ Cleo</a>
       </p>
+      </div>
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import { seguirMouse } from '../lib/efeitos'
+
 const SERVICOS = [
   ['Casamentos', 'Da cerimônia ao after, trilha personalizada que acompanha cada momento do seu grande dia.'],
   ['Eventos corporativos', 'A atmosfera certa para confraternizações, lançamentos de produto e festas institucionais.'],
@@ -15,21 +17,29 @@ const EQUIPAMENTOS = [
 export default function Servicos() {
   return (
     <section id="servicos" className="secao">
-      <h2 className="titulo">Onde a gente toca</h2>
-      <dl className="divide-y divide-linha border-y border-linha">
-        {SERVICOS.map(([nome, texto]) => (
-          <div key={nome} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-8">
-            <dt className="font-titulo">{nome}</dt>
-            <dd className="max-w-prose leading-relaxed text-cinza">{texto}</dd>
+      <h2 className="titulo" data-revelar>Onde a gente <span className="degrade">toca</span></h2>
+      <div className="grid gap-5 md:grid-cols-2">
+        {SERVICOS.map(([nome, texto], i) => (
+          <div key={nome} data-revelar style={{ '--atraso': `${(i % 2) * 0.15}s` } as React.CSSProperties}>
+            <div onMouseMove={seguirMouse} className="vidro h-full p-7 md:p-9">
+              <div aria-hidden className="holofote opacity-60" />
+              <div aria-hidden className="equalizador mb-6 h-7!">
+                {[0, 1, 2, 3, 4].map(n => <i key={n} style={{ animationDelay: `-${n * 210 + i * 90}ms` }} />)}
+              </div>
+              <h3 className="mb-3 text-xl">{nome}</h3>
+              <p className="max-w-prose leading-relaxed text-white/70">{texto}</p>
+            </div>
           </div>
         ))}
-      </dl>
-      <h3 className="mb-6 mt-14 text-lg">O equipamento vai junto</h3>
-      <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 md:grid-cols-4">
-        {EQUIPAMENTOS.map(([nome, texto]) => (
-          <li key={nome}>
-            <p className="font-medium">{nome}</p>
-            <p className="text-cinza">{texto}</p>
+      </div>
+      <h3 className="mb-6 mt-16 text-lg" data-revelar>O equipamento vai junto</h3>
+      <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+        {EQUIPAMENTOS.map(([nome, texto], i) => (
+          <li key={nome} data-revelar style={{ '--atraso': `${i * 0.1}s` } as React.CSSProperties}>
+            <div className="vidro h-full p-5">
+              <p className="degrade inline-block font-bold">{nome}</p>
+              <p className="text-white/70">{texto}</p>
+            </div>
           </li>
         ))}
       </ul>
