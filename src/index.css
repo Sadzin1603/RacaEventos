@@ -1,50 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Michroma&display=swap');
 @import 'tailwindcss';
 
-@theme inline {
-  --color-background: #080808;
-  --color-foreground: #f0ece4;
-  --color-card: #111111;
-  --color-card-foreground: #f0ece4;
-  --color-primary: #c9a84c;
-  --color-primary-foreground: #080808;
-  --color-secondary: #1a1a1a;
-  --color-secondary-foreground: #a09880;
-  --color-muted: #1f1f1f;
-  --color-muted-foreground: #6b6458;
-  --color-accent: #c9a84c;
-  --color-accent-foreground: #080808;
-  --color-border: rgba(201, 168, 76, 0.18);
-  --color-ring: #c9a84c;
-  --radius: 2px;
-  --font-display: 'Fraunces', serif;
-  --font-sans: 'Outfit', sans-serif;
+@theme {
+  --color-preto: #000000;
+  --color-branco: #ffffff;
+  --color-azul: #2b4bff;
+  --color-verde: #16c784;
+  --color-cinza: #a7abb8;
+  --color-linha: #23262f;
+  --font-titulo: 'Michroma', sans-serif;
+  --font-sans: 'Archivo', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-preto); color: var(--color-branco); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-titulo); font-weight: 400; text-wrap: balance; }
+  section[id] { scroll-margin-top: 72px; }
+  :focus-visible { outline: 2px solid var(--color-verde); outline-offset: 3px; }
+  ::selection { background: var(--color-azul); }
 }
 
-html {
-  scroll-behavior: smooth;
+@layer components {
+  .secao { @apply mx-auto w-full max-w-6xl px-5 py-20 md:px-8 md:py-28; }
+  .titulo { @apply mb-10 text-2xl leading-snug md:text-4xl; }
+  .botao { @apply inline-flex min-h-12 cursor-pointer items-center justify-center bg-azul px-7 text-base font-medium text-branco transition-colors hover:bg-[#1d37d6]; }
+  .botao-contorno { @apply inline-flex min-h-12 cursor-pointer items-center justify-center border border-branco/40 px-7 text-base font-medium transition-colors hover:border-branco; }
+  .campo { @apply w-full border border-linha bg-[#0c0d11] px-4 py-3.5 text-base text-branco placeholder:text-cinza focus:border-azul; color-scheme: dark; }
 }
 
-body {
-  background-color: #080808;
-  color: #f0ece4;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-}
-
-::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
-}
-
-::selection {
-  background: rgba(201, 168, 76, 0.3);
-  color: #f0ece4;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
