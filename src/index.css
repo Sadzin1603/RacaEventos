@@ -94,3 +94,20 @@
   *, *::before, *::after { animation: none !important; }
   .anima [data-revelar] { opacity: 1; translate: none; scale: 1; }
 }
+
+@layer components {
+  /* cartão que inclina na direção do mouse */
+  .inclina { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .35s; }
+  .inclina:hover { box-shadow: 0 30px 70px -25px rgb(43 75 255 / .85); }
+
+  .seta { @apply absolute top-1/2 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-preto/70 text-2xl backdrop-blur-sm transition-colors hover:bg-azul; }
+
+  .zap { @apply fixed bottom-5 right-5 z-30 flex size-14 items-center justify-center rounded-full; background: linear-gradient(140deg, var(--color-verde), #0b8f8f); box-shadow: 0 10px 30px -6px rgb(22 199 132 / .9); transition: scale .3s, translate .3s, opacity .3s; }
+  .zap:hover { scale: 1.12; }
+  .zap::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-verde); animation: onda 2s ease-out infinite; }
+
+  .marca-rodape { font-family: var(--font-titulo); font-size: clamp(4rem, 19vw, 15rem); line-height: .9; text-align: center; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .22); user-select: none; transition: color .6s; }
+  .marca-rodape:hover { color: rgb(91 116 255 / .25); }
+}
+
+@keyframes onda { to { scale: 1.7; opacity: 0; } }

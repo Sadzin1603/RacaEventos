@@ -16,7 +16,11 @@ function Video({ id, titulo }: { id: string; titulo: string }) {
 
 export default function Galeria() {
   const janela = useRef<HTMLDialogElement>(null)
-  const [aberta, setAberta] = useState<Extract<Midia, { tipo: 'foto' }> | null>(null)
+  const fotos = GALERIA.filter(m => m.tipo === 'foto')
+  const [indice, setIndice] = useState<number | null>(null)
+  const aberta = indice === null ? null : fotos[indice]
+  const passar = (n: number) => setIndice(i => (i === null ? i : (i + n + fotos.length) % fotos.length))
+  const toque = useRef(0)
 
   return (
     <section id="galeria" className="secao">
@@ -27,7 +31,7 @@ export default function Galeria() {
             {m.tipo === 'youtube' ? (
               <Video id={m.id} titulo={m.titulo} />
             ) : (
-              <button type="button" className="foto block w-full cursor-zoom-in" onClick={() => { setAberta(m); janela.current?.showModal() }}>
+              <button type="button" className="foto block w-full cursor-zoom-in" onClick={() => { setIndice(fotos.indexOf(m)); janela.current?.showModal() }}>
                 <img src={m.src} alt={m.alt} loading="lazy" className="w-full" />
               </button>
             )}
@@ -35,9 +39,27 @@ export default function Galeria() {
         ))}
       </div>
 
-      <dialog ref={janela} aria-label="Foto ampliada" onClick={() => janela.current?.close()} className="m-auto max-h-[94dvh] max-w-[94vw] bg-preto text-branco backdrop:bg-preto/90">
-        {aberta && <img src={aberta.src} alt={aberta.alt} className="max-h-[82dvh] w-auto" />}
-        <button type="button" className="botao-contorno w-full">Fechar</button>
+      <dialog
+        ref={janela}
+        aria-label="Foto ampliada"
+        onClick={e => e.target === e.currentTarget && janela.current?.close()}
+        onKeyDown={e => (e.key === 'ArrowRight' ? passar(1) : e.key === 'ArrowLeft' && passar(-1))}
+        onTouchStart={e => (toque.current = e.touches[0].clientX)}
+        onTouchEnd={e => {
+          const d = e.changedTouches[0].clientX - toque.current
+          if (Math.abs(d) > 50) passar(d < 0 ? 1 : -1)
+        }}
+        className="m-auto max-h-[94dvh] max-w-[94vw] overflow-hidden rounded-2xl bg-preto text-branco backdrop:bg-preto/90 backdrop:backdrop-blur-sm"
+      >
+        {aberta && (
+          <div className="relative">
+            <img key={aberta.src} src={aberta.src} alt={aberta.alt} className="entrada max-h-[82dvh] min-w-64 object-contain" />
+            <button type="button" aria-label="Foto anterior" onClick={() => passar(-1)} className="seta left-2">‹</button>
+            <button type="button" aria-label="Próxima foto" onClick={() => passar(1)} className="seta right-2">›</button>
+            <p aria-live="polite" className="absolute left-3 top-3 rounded-full bg-preto/70 px-3 py-1 text-sm">{indice! + 1} de {fotos.length}</p>
+          </div>
+        )}
+        <button type="button" onClick={() => janela.current?.close()} className="botao-contorno w-full">Fechar</button>
       </dialog>
     </section>
   )

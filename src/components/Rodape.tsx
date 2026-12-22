@@ -5,8 +5,9 @@ import Lente from './Lente'
 export default function Rodape() {
   return (
     <footer>
+      <p aria-hidden className="marca-rodape overflow-hidden pt-10">RACA</p>
       <Lente />
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-10 md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 pt-10 pb-28 md:px-8 md:pb-10">
         <img src={logo} alt="RACA Eventos" className="h-9 w-auto" />
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {INSTAGRAMS.map(i => (

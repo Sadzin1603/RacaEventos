@@ -11,6 +11,7 @@ import OucaUmSet from './components/OucaUmSet'
 import Rodape from './components/Rodape'
 import Servicos from './components/Servicos'
 import Shows from './components/Shows'
+import Zap from './components/Zap'
 import { DEPOIMENTOS } from './content/depoimentos'
 import { GALERIA } from './content/galeria'
 import { SET } from './content/site'
@@ -43,6 +44,7 @@ export default function App() {
         <Orcamento />
       </main>
       <Rodape />
+      <Zap />
     </>
   )
 }

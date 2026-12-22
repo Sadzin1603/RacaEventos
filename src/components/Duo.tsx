@@ -1,3 +1,4 @@
+import { inclinarCartao, soltarCartao } from '../lib/efeitos'
 import cleo from '../assets/cleo2.jpg'
 import ruzao from '../assets/raul2.jpg'
 
@@ -25,7 +26,8 @@ export default function Duo() {
       <p className="-mt-6 mb-10 text-lg text-cinza">Juntos desde 2023.</p>
       <div className="grid gap-10 md:grid-cols-2 md:gap-6">
         {DJS.map(dj => (
-          <article key={dj.nome} className="foto group aspect-[3/4]" data-revelar>
+          <div key={dj.nome} data-revelar>
+          <article onPointerMove={inclinarCartao} onPointerLeave={soltarCartao} className="foto inclina aspect-[3/4]">
             <img src={dj.foto} alt={`${dj.nome} tocando`} loading="lazy" className="size-full object-cover object-top" />
             <div className="absolute inset-0 z-10 flex flex-col justify-end bg-linear-to-t from-preto via-preto/45 to-transparent p-6 md:p-8">
               <h3 className="text-2xl md:text-3xl">{dj.nome}</h3>
@@ -34,6 +36,7 @@ export default function Duo() {
               <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="mt-3 self-start underline underline-offset-4">@{dj.instagram}</a>
             </div>
           </article>
+          </div>
         ))}
       </div>
     </section>
