@@ -9,6 +9,7 @@
 
 **Foto nova:** salve em `src/assets/` (até uns 1600 px de largura e 400 KB),
 importe no topo de `galeria.ts` e adicione uma linha na lista.
+`largura` e `altura` (o tamanho da foto em pixels) são opcionais: pode deixar sem.
 
 **Vídeo na galeria:** suba no YouTube e adicione
 `{ tipo: 'youtube', id: 'CODIGO', titulo: 'Nome do vídeo' }`.

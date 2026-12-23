@@ -1,5 +1,9 @@
 import { WHATSAPP } from '../content/site'
 
+export const EVENTOS = ['Casamento', 'Evento corporativo', 'Festa privada', 'Outro'] as const
+
+export type Evento = (typeof EVENTOS)[number]
+
 export type Pedido = {
   nome: string
   email: string
@@ -10,7 +14,15 @@ export type Pedido = {
   mensagem: string
 }
 
-export function linkOrcamento(p: Pedido): string {
+/** Avisa o formulário de qual tipo de evento o visitante escolheu nos serviços. */
+export const ESCOLHER_EVENTO = 'raca:escolher-evento'
+
+export function escolherEvento(evento: Evento) {
+  window.dispatchEvent(new CustomEvent<Evento>(ESCOLHER_EVENTO, { detail: evento }))
+}
+
+/** Texto enviado no WhatsApp; a prévia do formulário usa a mesma função. */
+export function textoOrcamento(p: Pedido): string {
   const linhas = [
     ['Nome', p.nome],
     ['E-mail', p.email],
@@ -21,6 +33,13 @@ export function linkOrcamento(p: Pedido): string {
   ]
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}: ${v}`)
-  const texto = ['Olá! Quero pedir um orçamento.', '', ...linhas, ...(p.mensagem ? ['', p.mensagem] : [])]
-  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto.join('\n'))}`
+  return [
+    'Olá! Quero pedir um orçamento.',
+    ...(linhas.length ? ['', ...linhas] : []),
+    ...(p.mensagem ? ['', p.mensagem] : []),
+  ].join('\n')
+}
+
+export function linkOrcamento(p: Pedido): string {
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoOrcamento(p))}`
 }

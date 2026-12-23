@@ -1,4 +1,4 @@
-import { useRevelar } from './lib/efeitos'
+import { usePausarForaDaTela, useRevelar } from './lib/efeitos'
 import Abertura from './components/Abertura'
 import Cabecalho from './components/Cabecalho'
 import Faixas from './components/Faixas'
@@ -19,10 +19,12 @@ import { SHOWS } from './content/shows'
 
 export default function App() {
   useRevelar()
+  usePausarForaDaTela()
   // O menu só aponta para seções que existem
   const links = [
     GALERIA.length && { id: 'galeria', texto: 'Galeria' },
     { id: 'sobre', texto: 'O duo' },
+    { id: 'servicos', texto: 'Serviços' },
     SHOWS.length && { id: 'shows', texto: 'Shows' },
     DEPOIMENTOS.length && { id: 'depoimentos', texto: 'Depoimentos' },
     SET && { id: 'set', texto: 'Ouça' },

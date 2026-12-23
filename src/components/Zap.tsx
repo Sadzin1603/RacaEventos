@@ -7,8 +7,8 @@ export default function Zap() {
 
   useEffect(() => {
     const conferir = () => {
-      const form = document.querySelector('#agende form')?.getBoundingClientRect()
-      const noFormulario = !!form && form.top < window.innerHeight && form.bottom > 0
+      const bloco = document.querySelector('#agende [data-sem-zap]')?.getBoundingClientRect()
+      const noFormulario = !!bloco && bloco.top < window.innerHeight && bloco.bottom > 0
       setVisivel(window.scrollY > window.innerHeight * 0.6 && !noFormulario)
     }
     conferir()
@@ -29,6 +29,7 @@ export default function Zap() {
         <path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z" />
         <path d="M8.5 8.5c0 4 3 7 7 7l1-1.8-2.4-1.2-1 1c-1.4-.5-2.6-1.7-3.1-3.1l1-1-1.2-2.4z" />
       </svg>
+      <span aria-hidden className="conv-zap-texto">Chamar no WhatsApp</span>
     </a>
   )
 }

@@ -61,3 +61,37 @@ export function useSecaoAtual(ids: string[]) {
   }, [chave])
   return atual
 }
+
+/** Profundidade da abertura: grava a posição do mouse em --px e --py (de -1 a 1). */
+export function moverPalco(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const a = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--px', `${((e.clientX - a.left) / a.width) * 2 - 1}`)
+  e.currentTarget.style.setProperty('--py', `${((e.clientY - a.top) / a.height) * 2 - 1}`)
+}
+
+export function pararPalco(e: React.PointerEvent<HTMLElement>) {
+  e.currentTarget.style.removeProperty('--px')
+  e.currentTarget.style.removeProperty('--py')
+}
+
+/** Pausa as animações infinitas que estão fora da tela (classe palco-parado). */
+export function usePausarForaDaTela() {
+  useEffect(() => {
+    // observa o contêiner: o próprio elemento se move e ficaria entrando e saindo
+    const grupos = new Map<Element, Element[]>()
+    document.querySelectorAll('.luz, .feixe, .equalizador, .letreiro, .palco-ponto, .palco-rolar, .fotos-fumaca, .fotos-chao, .fotos-particulas').forEach(el => {
+      const area = el.closest('section') ?? el.parentElement!
+      grupos.set(area, [...(grupos.get(area) ?? []), el])
+    })
+    const visor = new IntersectionObserver(
+      entradas => entradas.forEach(e => grupos.get(e.target)?.forEach(el => el.classList.toggle('palco-parado', !e.isIntersecting))),
+      { rootMargin: '200px' },
+    )
+    grupos.forEach((_, area) => visor.observe(area))
+    return () => {
+      visor.disconnect()
+      grupos.forEach(els => els.forEach(el => el.classList.remove('palco-parado')))
+    }
+  }, [])
+}

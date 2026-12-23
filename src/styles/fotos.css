@@ -1,0 +1,52 @@
+/* estilos: fotos */
+@layer components {
+  /* legenda da galeria */
+  .fotos-legenda { position: absolute; inset: auto 0 0 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; padding: 2.5rem .75rem .75rem; text-align: left; font-size: .875rem; line-height: 1.3; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .92), rgb(0 0 0 / .8) calc(100% - 2.5rem), transparent); opacity: 0; transform: translateY(100%); transition: transform .4s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+  .foto:hover .fotos-legenda, .foto:focus-visible .fotos-legenda { opacity: 1; transform: none; }
+  .fotos-lupa { display: flex; flex: none; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 9999px; background: rgb(0 0 0 / .6); border: 1px solid rgb(255 255 255 / .35); }
+  @media (hover: none) {
+    .fotos-legenda { justify-content: flex-end; padding: .5rem; background: none; opacity: 1; transform: none; }
+    .fotos-legenda-texto { display: none; }
+    .fotos-lupa { width: 1.75rem; height: 1.75rem; }
+  }
+
+  /* vídeo */
+  .fotos-tocar { position: absolute; z-index: 1; top: 50%; left: 50%; display: flex; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; align-items: center; justify-content: center; border-radius: 9999px; background: linear-gradient(140deg, var(--color-azul), #0a8fc4 60%, #0c9c6a); box-shadow: 0 0 40px 4px rgb(43 75 255 / .7); transition: transform .3s; }
+  .fotos-tocar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-verde); opacity: 0; animation: fotos-onda 2s ease-out infinite; }
+  .foto:hover .fotos-tocar, .foto:focus-visible .fotos-tocar { transform: scale(1.12); }
+  .fotos-video-titulo { position: absolute; z-index: 1; inset: auto 0 0 0; padding: 2rem 1rem .75rem; text-align: left; background: linear-gradient(to top, rgb(0 0 0 / .92), rgb(0 0 0 / .75) 55%, transparent); }
+
+  /* foto ampliada */
+  .fotos-janela { box-shadow: 0 0 80px -20px rgb(43 75 255 / .7); }
+  .fotos-fechar { position: absolute; top: .5rem; right: .5rem; z-index: 2; display: flex; width: 2.75rem; height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; border-radius: 9999px; background: rgb(0 0 0 / .75); border: 1px solid rgb(255 255 255 / .35); transition: background-color .2s; }
+  .fotos-fechar:hover { background: var(--color-azul); }
+  .fotos-tira { position: relative; flex: none; overflow-x: auto; overscroll-behavior: contain; touch-action: pan-x pinch-zoom; scrollbar-width: none; }
+  .fotos-tira-fila { display: flex; gap: .375rem; width: max-content; margin-inline: auto; padding: .375rem; }
+  .fotos-mini { flex: none; width: 3.25rem; height: 3.25rem; padding: 3px; cursor: pointer; border-radius: .75rem; }
+  .fotos-mini img { width: 100%; height: 100%; object-fit: cover; border-radius: .55rem; opacity: .55; transition: opacity .25s; }
+  .fotos-mini:hover img, .fotos-mini[aria-current] img { opacity: 1; }
+  .fotos-mini[aria-current] { background: linear-gradient(135deg, var(--color-azul), var(--color-verde)); }
+
+  /* cartões do duo: reflexo, borda e botão do Instagram */
+  .fotos-brilho { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(320px circle at var(--x, 50%) var(--y, 30%), rgb(255 255 255 / .16), rgb(91 116 255 / .1) 35%, transparent 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .35s; }
+  .fotos-borda { position: absolute; inset: 0; z-index: 20; pointer-events: none; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, var(--color-azul), rgb(255 255 255 / .15) 40%, rgb(255 255 255 / .15) 60%, var(--color-verde)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .5; transition: opacity .35s; }
+  @media (hover: hover) { .fotos-dj:hover .fotos-brilho { opacity: 1; } }
+  .fotos-dj:hover .fotos-borda, .fotos-dj:focus-within .fotos-borda { opacity: 1; }
+  .fotos-insta { display: inline-flex; max-width: 100%; min-height: 2.75rem; align-items: center; gap: .5rem; padding-inline: 1.25rem; border-radius: 9999px; border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .6); font-weight: 500; transition: transform .25s, background-color .25s, border-color .25s; }
+  .fotos-insta:hover { transform: translateY(-2px); background: var(--color-azul); border-color: var(--color-azul); }
+
+  /* faixa do palco */
+  .fotos-fumaca { position: absolute; inset: 0 -20%; pointer-events: none; background: radial-gradient(40% 35% at 25% 75%, rgb(91 116 255 / .22), transparent 100%), radial-gradient(35% 30% at 75% 65%, rgb(22 199 132 / .18), transparent 100%); animation: fotos-deriva 14s ease-in-out infinite alternate; }
+  .fotos-chao { position: absolute; inset: auto 0 0 0; height: 55%; pointer-events: none; transform-origin: bottom; background: radial-gradient(60% 75% at 50% 100%, rgb(43 75 255 / .6), rgb(22 199 132 / .22) 55%, transparent 100%); animation: fotos-respirar 3.5s ease-in-out infinite alternate; }
+  .fotos-particulas { position: absolute; top: 0; right: 0; bottom: -240px; left: 0; pointer-events: none; background-image: radial-gradient(1.5px 1.5px at 20px 30px, rgb(255 255 255 / .7), transparent 100%), radial-gradient(2px 2px at 130px 90px, rgb(91 116 255 / .9), transparent 100%), radial-gradient(1px 1px at 70px 170px, rgb(255 255 255 / .6), transparent 100%), radial-gradient(1.5px 1.5px at 190px 200px, rgb(22 199 132 / .9), transparent 100%); background-size: 240px 240px; animation: fotos-subir 16s linear infinite; }
+  .equalizador.fotos-horizonte { position: absolute; inset: auto 0 0 0; height: 3.5rem; justify-content: space-between; gap: 2px; padding-inline: .5rem; pointer-events: none; opacity: .65; }
+  .equalizador.fotos-horizonte i { flex: 1; min-width: 0; max-width: 10px; }
+
+  /* luzes de fundo sem borda marcada no topo e na base */
+  .fotos-luzes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+}
+
+@keyframes fotos-onda { from { opacity: .9; } to { opacity: 0; transform: scale(1.6); } }
+@keyframes fotos-deriva { from { transform: translateX(-8%); } to { transform: translateX(8%) scale(1.1); } }
+@keyframes fotos-respirar { from { opacity: .55; transform: scaleY(.85); } to { opacity: 1; transform: scaleY(1.1); } }
+@keyframes fotos-subir { to { transform: translateY(-240px); } }

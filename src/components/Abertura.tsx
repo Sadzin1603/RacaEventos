@@ -3,7 +3,7 @@ import logo from '../assets/Logo.png'
 import foto from '../assets/abertura.jpg'
 import { GALERIA } from '../content/galeria'
 import { VIDEO_ABERTURA } from '../content/site'
-import { seguirMouse } from '../lib/efeitos'
+import { moverPalco, pararPalco, seguirMouse } from '../lib/efeitos'
 
 const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -13,19 +13,21 @@ export default function Abertura() {
   const alternar = () => (video.current?.paused ? video.current.play() : video.current?.pause())
 
   return (
-    <section id="inicio" onMouseMove={seguirMouse} className="relative flex min-h-svh flex-col overflow-hidden">
+    <section id="inicio" onMouseMove={seguirMouse} onPointerMove={moverPalco} onPointerLeave={pararPalco} className="relative flex min-h-svh flex-col overflow-hidden">
       {/* foto ou vídeo ao fundo */}
-      <div className="absolute inset-x-0 top-0 h-[68svh] md:inset-y-0 md:left-[28%] md:h-full">
-        {VIDEO_ABERTURA && !semMovimento ? (
-          <video ref={video} aria-label="Cleo e Ruzão tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
-        ) : (
-          <img className="size-full object-cover object-[center_20%] [animation:zoom-lento_9s_ease-out_both]" src={foto} alt="Cleo e Ruzão atrás da mesa de som" />
-        )}
+      <div className="absolute inset-x-0 top-0 h-[68svh] overflow-hidden md:inset-y-0 md:left-[28%] md:h-full">
+        <div className="palco-fundo absolute inset-0">
+          {VIDEO_ABERTURA && !semMovimento ? (
+            <video ref={video} aria-label="Cleo e Ruzão tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
+          ) : (
+            <img className="size-full object-cover object-[center_20%] [animation:zoom-lento_9s_ease-out_both]" src={foto} width={1373} height={1146} fetchPriority="high" alt="Cleo e Ruzão atrás da mesa de som" />
+          )}
+        </div>
         <div className="absolute inset-0 bg-linear-to-t from-preto via-preto/10 to-preto/30" />
         <div className="absolute inset-0 hidden bg-linear-to-r from-preto via-preto/20 to-transparent md:block" />
       </div>
 
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div aria-hidden className="palco-luzes pointer-events-none absolute inset-0">
         <div className="luz -left-32 top-10 size-96 bg-azul/60" />
         <div className="luz -right-24 bottom-0 size-80 bg-verde/45 [animation-delay:-5s]" />
         <div className="feixe left-[30%]" />
@@ -34,14 +36,14 @@ export default function Abertura() {
         <div className="holofote" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-24 pt-[46svh] md:justify-center md:px-8 md:pb-28 md:pt-24">
-        <img src={logo} alt="RACA Eventos" className="entrada mb-8 w-56 drop-shadow-[0_0_35px_rgb(91_116_255/.7)] md:w-[26rem]" />
-        <h1 className="mb-6 max-w-xl text-3xl leading-tight md:text-5xl">
+      <div className="palco-conteudo relative mx-auto flex w-full max-w-6xl flex-1 flex-col">
+        <img src={logo} alt="RACA Eventos" className="palco-logo entrada drop-shadow-[0_0_35px_rgb(91_116_255/.7)]" />
+        <h1 className="palco-titulo">
           <span className="entrada block [--atraso:.15s]">Cleo e Ruzão</span>
           <span className="entrada block [--atraso:.3s]">tocando na</span>
           <span className="entrada block [--atraso:.45s]"><span className="degrade">sua festa</span></span>
         </h1>
-        <p className="entrada mb-9 max-w-md text-lg leading-relaxed text-white/75 [--atraso:.6s]">
+        <p className="palco-texto entrada text-white/75 [--atraso:.6s]">
           DJs de São Paulo e região para casamentos, festas privadas e eventos de empresa.
         </p>
         <div className="entrada flex flex-wrap items-center gap-3 [--atraso:.75s]">
@@ -52,6 +54,15 @@ export default function Abertura() {
           )}
         </div>
       </div>
+
+      {/* convite para rolar, só no computador */}
+      {GALERIA.length > 0 && (
+        <a href="#galeria" aria-label="Rolar até a galeria" className="palco-rolar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M6 5l6 6 6-6M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      )}
 
       <div aria-hidden className="equalizador absolute inset-x-0 bottom-0 justify-between px-1">
         {Array.from({ length: 48 }, (_, i) => (

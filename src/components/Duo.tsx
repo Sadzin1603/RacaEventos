@@ -1,4 +1,4 @@
-import { inclinarCartao, soltarCartao } from '../lib/efeitos'
+import { inclinarCartao, seguirMouse, soltarCartao } from '../lib/efeitos'
 import cleo from '../assets/cleo2.jpg'
 import ruzao from '../assets/raul2.jpg'
 
@@ -19,6 +19,12 @@ const DJS = [
   },
 ]
 
+/** Inclinação e reflexo de luz acompanham o mouse. */
+function mover(e: React.PointerEvent<HTMLElement>) {
+  inclinarCartao(e)
+  if (e.pointerType === 'mouse') seguirMouse(e)
+}
+
 export default function Duo() {
   return (
     <section id="sobre" className="secao">
@@ -27,15 +33,24 @@ export default function Duo() {
       <div className="grid gap-10 md:grid-cols-2 md:gap-6">
         {DJS.map(dj => (
           <div key={dj.nome} data-revelar>
-          <article onPointerMove={inclinarCartao} onPointerLeave={soltarCartao} className="foto inclina aspect-[3/4]">
-            <img src={dj.foto} alt={`${dj.nome} tocando`} loading="lazy" className="size-full object-cover object-top" />
-            <div className="absolute inset-0 z-10 flex flex-col justify-end bg-linear-to-t from-preto via-preto/45 to-transparent p-6 md:p-8">
-              <h3 className="text-2xl md:text-3xl">{dj.nome}</h3>
-              <p className="degrade mt-2 self-start font-bold">{dj.frase}</p>
-              <p className="mt-2 max-w-prose leading-relaxed text-white/75">{dj.texto}</p>
-              <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="mt-3 self-start underline underline-offset-4">@{dj.instagram}</a>
-            </div>
-          </article>
+            <article onPointerMove={mover} onPointerLeave={soltarCartao} className="foto inclina fotos-dj aspect-[3/4]">
+              <img src={dj.foto} alt={`${dj.nome} tocando`} loading="lazy" className="size-full object-cover object-top" />
+              <div className="absolute inset-0 z-10 flex flex-col justify-end bg-linear-to-t from-preto via-preto/45 to-transparent p-6 md:p-8">
+                <h3 className="text-2xl md:text-3xl">{dj.nome}</h3>
+                <p className="degrade mt-2 self-start font-bold">{dj.frase}</p>
+                <p className="mt-2 max-w-prose leading-relaxed text-white/75">{dj.texto}</p>
+                <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="fotos-insta mt-4 self-start">
+                  <svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span className="sr-only">Instagram </span>@{dj.instagram}
+                </a>
+              </div>
+              <span aria-hidden className="fotos-brilho" />
+              <span aria-hidden className="fotos-borda" />
+            </article>
           </div>
         ))}
       </div>

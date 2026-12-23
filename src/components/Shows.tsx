@@ -6,16 +6,17 @@ function Lista({ titulo, shows }: { titulo: string; shows: Show[] }) {
   return (
     <div className="mb-14 last:mb-0">
       <h2 className="titulo" data-revelar>{titulo}</h2>
-      <ul className="grid gap-4">
+      <ul className="palco-linha grid gap-4">
         {shows.map(s => (
           <li key={s.nome + s.data} data-revelar>
+            <span aria-hidden className="palco-ponto" />
             <div className="vidro grid gap-1 p-6 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-8">
-            <time dateTime={s.data} className="degrade justify-self-start font-titulo">{formatarData(s.data)}</time>
-            <div>
-              <h3 className="text-lg">{s.nome}</h3>
-              <p className="text-cinza">{s.estilo}</p>
-            </div>
-            <p className="text-cinza">{s.local}</p>
+              <time dateTime={s.data} className="degrade justify-self-start font-titulo">{formatarData(s.data)}</time>
+              <div>
+                <h3 className="text-lg">{s.nome}</h3>
+                <p className="text-cinza">{s.estilo}</p>
+              </div>
+              <p className="text-cinza">{s.local}</p>
             </div>
           </li>
         ))}
