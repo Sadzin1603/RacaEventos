@@ -20,7 +20,11 @@ export default function Abertura() {
           {VIDEO_ABERTURA && !semMovimento ? (
             <video ref={video} aria-label="Cleo e Ruh tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
           ) : (
-            <img className="size-full object-cover object-[center_30%] [animation:zoom-lento_9s_ease-out_both]" src={foto} width={1424} height={1640} fetchPriority="high" alt="Ruh e Cleo de óculos espelhados atrás da mesa de som" />
+            <div className="lentes-foto">
+              <img className="size-full" src={foto} width={1424} height={1640} fetchPriority="high" alt="Ruh e Cleo de óculos espelhados atrás da mesa de som" />
+              <span aria-hidden className="lente lente-ruh" />
+              <span aria-hidden className="lente lente-cleo" />
+            </div>
           )}
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-preto via-preto/10 to-preto/30" />

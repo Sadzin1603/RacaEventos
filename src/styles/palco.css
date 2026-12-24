@@ -44,6 +44,15 @@
     .palco-luzes > .luz, .palco-luzes > .feixe { translate: calc(var(--px, 0) * 24px) calc(var(--py, 0) * 16px); transition: translate .5s ease-out; }
   }
 
+  /* luzes da pista passando dentro das lentes; a caixa imita object-fit: cover para o recorte acompanhar a foto */
+  .palco-fundo { container-type: size; }
+  .lentes-foto { position: absolute; left: 50%; top: 30%; width: max(100cqw, 100cqh * 1424 / 1640); aspect-ratio: 1424 / 1640; translate: -50% -30%; animation: zoom-lento 9s ease-out both; }
+  /* pintado na própria lente: uma camada separada deixava um risco na borda do recorte */
+  .lente { position: absolute; mix-blend-mode: screen; background: repeating-linear-gradient(112deg, transparent var(--luz) calc(var(--luz) + 5.2%), rgb(255 255 255 / .85) calc(var(--luz) + 6.8%) calc(var(--luz) + 11.2%), transparent calc(var(--luz) + 12.8%) calc(var(--luz) + 19.2%), rgb(22 199 132 / .9) calc(var(--luz) + 20.8%) calc(var(--luz) + 35.2%), transparent calc(var(--luz) + 36.8%) calc(var(--luz) + 53.2%), rgb(110 134 255 / .95) calc(var(--luz) + 54.8%) calc(var(--luz) + 69.2%), rgb(255 255 255 / .8) calc(var(--luz) + 70.8%) calc(var(--luz) + 73.2%), transparent calc(var(--luz) + 74.8%) calc(var(--luz) + 100%)); animation: refletir 3.6s linear infinite; }
+  .lente-ruh { left: 28%; top: 36.9%; width: 14.2%; height: 4.6%; clip-path: polygon(3% 23%, 25% 12%, 50% 9%, 96% 14%, 95% 60%, 87% 80%, 75% 79%, 64% 56%, 57% 50%, 51% 68%, 43% 86%, 28% 88%, 12% 78%, 6% 55%); }
+  .lente-cleo { left: 45%; top: 39%; width: 15.4%; height: 4.8%; clip-path: polygon(2% 65%, 10% 30%, 26% 14%, 50% 10%, 88% 18%, 96% 65%, 91% 83%, 71% 80%, 59% 60%, 51% 50%, 45% 67%, 35% 89%, 15% 83%); }
+  @keyframes refletir { to { --luz: 100%; } }
+
   .palco-rolar { display: none; }
   @media (min-width: 48rem) and (min-height: 761px) {
     .palco-rolar { position: absolute; bottom: 3rem; left: calc(50% - 1.375rem); display: flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgb(255 255 255 / .3); background: rgb(0 0 0 / .45); animation: palco-descer 1.6s ease-in-out infinite; }
@@ -68,9 +77,11 @@
   }
 
   /* fora da tela: animações em pausa (dois seletores para vencer o index.css) */
-  .luz.palco-parado, .fotos-fumaca.palco-parado, .fotos-chao.palco-parado, .fotos-particulas.palco-parado, .feixe.palco-parado, .letreiro.palco-parado, .equalizador.palco-parado i, .palco-rolar.palco-parado, .palco-ponto.palco-parado::after { animation-play-state: paused; }
+  .luz.palco-parado, .fotos-fumaca.palco-parado, .fotos-chao.palco-parado, .fotos-particulas.palco-parado, .feixe.palco-parado, .letreiro.palco-parado, .equalizador.palco-parado i, .palco-rolar.palco-parado, .lente.palco-parado, .palco-ponto.palco-parado::after { animation-play-state: paused; }
 
   @keyframes palco-descer { 50% { translate: 0 8px; } }
   @keyframes palco-entrar { from { opacity: 0; translate: -28px 0; } }
   @keyframes palco-onda { from { opacity: .9; } to { opacity: 0; scale: 2.4; } }
 }
+
+@property --luz { syntax: '<percentage>'; inherits: false; initial-value: 0%; }

@@ -80,7 +80,7 @@ export function usePausarForaDaTela() {
   useEffect(() => {
     // observa o contêiner: o próprio elemento se move e ficaria entrando e saindo
     const grupos = new Map<Element, Element[]>()
-    document.querySelectorAll('.luz, .feixe, .equalizador, .letreiro, .palco-ponto, .palco-rolar, .fotos-fumaca, .fotos-chao, .fotos-particulas').forEach(el => {
+    document.querySelectorAll('.luz, .feixe, .equalizador, .letreiro, .palco-ponto, .palco-rolar, .lente, .fotos-fumaca, .fotos-chao, .fotos-particulas').forEach(el => {
       const area = el.closest('section') ?? el.parentElement!
       grupos.set(area, [...(grupos.get(area) ?? []), el])
     })
