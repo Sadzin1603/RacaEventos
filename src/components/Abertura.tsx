@@ -15,7 +15,7 @@ export default function Abertura() {
   return (
     <section id="inicio" onMouseMove={seguirMouse} onPointerMove={moverPalco} onPointerLeave={pararPalco} className="relative flex min-h-svh flex-col overflow-hidden">
       {/* foto ou vídeo ao fundo */}
-      <div className="absolute inset-x-0 top-0 h-[68svh] overflow-hidden md:inset-y-0 md:left-[28%] md:h-full md:[mask-image:linear-gradient(to_right,transparent,#000_15%)]">
+      <div className="palco-foto overflow-hidden">
         <div className="palco-fundo absolute inset-0">
           {VIDEO_ABERTURA && !semMovimento ? (
             <video ref={video} aria-label="Cleo e Ruh tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
@@ -28,7 +28,7 @@ export default function Abertura() {
           )}
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-preto via-preto/10 to-preto/30" />
-        <div className="absolute inset-0 hidden bg-linear-to-r from-preto via-preto/20 to-transparent md:block" />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-preto via-preto/20 to-transparent md:block landscape:block" />
       </div>
 
       <div aria-hidden className="palco-luzes pointer-events-none absolute inset-0">
@@ -40,7 +40,7 @@ export default function Abertura() {
         <div className="holofote" />
       </div>
 
-      <div className="palco-conteudo relative mx-auto flex w-full max-w-6xl flex-1 flex-col">
+      <div className="palco-conteudo relative mx-auto flex w-full max-w-6xl flex-col">
         <img src={logo} alt="RACA Eventos" className="palco-logo entrada drop-shadow-[0_0_35px_rgb(91_116_255/.7)]" />
         <h1 className="palco-titulo">
           <span className="entrada block [--atraso:.15s]">Cleo e Ruh</span>
