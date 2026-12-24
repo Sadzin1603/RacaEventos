@@ -12,7 +12,7 @@ const SERVICOS: [string, string, Evento?][] = [
 const EQUIPAMENTOS = [
   ['Mixagem digital', 'Pioneer CDJ e DJM'],
   ['Som', 'Sistemas PA profissionais'],
-  ['Iluminação', 'Moving heads e LED'],
+  ['Iluminação', 'Moving heads e LED DMX, para ambientes internos e externos'],
   ['Backup', 'Equipamento reserva'],
 ]
 

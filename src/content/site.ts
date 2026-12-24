@@ -11,4 +11,4 @@ export const VIDEO_ABERTURA: string = ''
 /** Um set para ouvir. Enquanto for null, a seção não aparece. */
 export const SET: SetDeMusica = null
 
-export const INSTAGRAMS = ['racaeventossp', 'djcleoosilva', 'ruzao_dj']
+export const INSTAGRAMS = ['racaeventossp', 'djcleoosilva', 'eai.djruh']

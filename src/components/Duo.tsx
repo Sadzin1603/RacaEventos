@@ -13,7 +13,7 @@ const DJS = [
   {
     nome: 'DJ Ruzão',
     foto: ruzao,
-    instagram: 'ruzao_dj',
+    instagram: 'eai.djruh',
     frase: 'O pico de intensidade',
     texto: 'Mixagem precisa e leitura de pista, conduzindo o momento de maior energia com domínio técnico e instinto.',
   },
