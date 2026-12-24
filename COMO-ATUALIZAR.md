@@ -26,4 +26,4 @@ depois escreva `'/midia/abertura.mp4'` em `VIDEO_ABERTURA`.
 
 **Depoimento:** só real e com autorização de quem escreveu.
 
-**Domínio novo:** troque `raca-eventos.vercel.app` no `index.html`.
+**Domínio:** o site usa `racaeventos.com.br`. Se um dia mudar, troque no `index.html`.
