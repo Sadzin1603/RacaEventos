@@ -1,26 +1,57 @@
-import cleo720 from '../assets/cleo-720.webp'
-import cleo from '../assets/cleo-968.webp'
-import ruh720 from '../assets/ruh-720.webp'
-import ruh from '../assets/ruh-862.webp'
+import { inclinarCartao, seguirMouse, soltarCartao } from '../lib/efeitos'
+import cleo from '../assets/cleo2.jpg'
+import ruzao from '../assets/raul2.jpg'
 
-// As frases são deles, do Instagram. Não invente: peça uma nova quando quiser trocar.
 const DJS = [
-  { nome: 'Cleo', foto: cleo, menor: cleo720, largura: 968, altura: 1290, instagram: 'djcleoosilva', frase: 'Minha história é batida, esforço e evolução.' },
-  { nome: 'Ruh', foto: ruh, menor: ruh720, largura: 862, altura: 1149, instagram: 'eai.djruh', frase: 'É o DJ Ruh. Open format.' },
+  {
+    nome: 'DJ Cleo',
+    foto: cleo,
+    instagram: 'djcleoosilva',
+    frase: 'A base da pista',
+    texto: 'Sets em evolução constante, construídos com sensibilidade para o público. É a fundação que sustenta cada momento da noite.',
+  },
+  {
+    nome: 'DJ Ruh',
+    foto: ruzao,
+    instagram: 'eai.djruh',
+    frase: 'O pico de intensidade',
+    texto: 'Mixagem precisa e leitura de pista, conduzindo o momento de maior energia com domínio técnico e instinto.',
+  },
 ]
+
+/** Inclinação e reflexo de luz acompanham o mouse. */
+function mover(e: React.PointerEvent<HTMLElement>) {
+  inclinarCartao(e)
+  if (e.pointerType === 'mouse') seguirMouse(e)
+}
 
 export default function Duo() {
   return (
-    <section id="sobre" className="bloco bg-verde text-noite">
-      <div className="miolo grid gap-x-8 gap-y-12 md:grid-cols-12">
-        <h2 className="titulo mb-0! md:col-span-12 lg:col-span-4">Dois DJs, juntos desde 2023</h2>
-        {DJS.map((dj, i) => (
-          <article key={dj.nome} className={`md:col-span-6 lg:col-span-4 ${i ? 'lg:mt-24' : ''}`}>
-            <img src={dj.foto} srcSet={`${dj.menor} 720w, ${dj.foto} ${dj.largura}w`} sizes="(max-width: 767px) calc(100vw - 2.5rem), 33vw" width={dj.largura} height={dj.altura} loading="lazy" alt={`DJ ${dj.nome} tocando`} className="h-auto w-full" />
-            <h3 className="mt-5 text-4xl">{dj.nome}</h3>
-            <blockquote className="mt-2 text-xl">“{dj.frase}”</blockquote>
-            <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="link"><span className="sr-only">Instagram </span>@{dj.instagram}</a>
-          </article>
+    <section id="sobre" className="secao">
+      <h2 className="titulo" data-revelar>Dois DJs, <span className="degrade">uma pista só</span></h2>
+      <p className="-mt-6 mb-10 text-lg text-cinza">Juntos desde 2023.</p>
+      <div className="grid gap-10 md:grid-cols-2 md:gap-6">
+        {DJS.map(dj => (
+          <div key={dj.nome} data-revelar>
+            <article onPointerMove={mover} onPointerLeave={soltarCartao} className="foto inclina fotos-dj aspect-[3/4]">
+              <img src={dj.foto} alt={`${dj.nome} tocando`} loading="lazy" className="size-full object-cover object-top" />
+              <div className="absolute inset-0 z-10 flex flex-col justify-end bg-linear-to-t from-preto via-preto/45 to-transparent p-6 md:p-8">
+                <h3 className="text-2xl md:text-3xl">{dj.nome}</h3>
+                <p className="degrade mt-2 self-start font-bold">{dj.frase}</p>
+                <p className="mt-2 max-w-prose leading-relaxed text-white/75">{dj.texto}</p>
+                <a href={`https://instagram.com/${dj.instagram}`} target="_blank" rel="noopener noreferrer" className="fotos-insta mt-4 self-start">
+                  <svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span className="sr-only">Instagram </span>@{dj.instagram}
+                </a>
+              </div>
+              <span aria-hidden className="fotos-brilho" />
+              <span aria-hidden className="fotos-borda" />
+            </article>
+          </div>
         ))}
       </div>
     </section>

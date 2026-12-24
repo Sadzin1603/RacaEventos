@@ -1,6 +1,6 @@
 import type { Show } from '../content/shows'
 
-const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 
 /** Data local no formato AAAA-MM-DD */
 export function dataLocal(d: Date): string {
@@ -8,7 +8,8 @@ export function dataLocal(d: Date): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
-export function separarShows(shows: Show[], agora: string) {
+export function separarShows(shows: Show[], hoje: Date) {
+  const agora = dataLocal(hoje)
   // "AAAA-MM" vale pelo mês inteiro
   const futuro = (s: Show) => s.data >= agora.slice(0, s.data.length)
   return {

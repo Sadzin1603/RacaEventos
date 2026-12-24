@@ -1,56 +1,63 @@
 import { useEffect, useRef, useState } from 'react'
-import logo from '../assets/logo.webp'
-import { INSTAGRAMS } from '../content/site'
 import { useSecaoAtual } from '../lib/efeitos'
-import { LINK_CONVERSA } from '../lib/whatsapp'
-import IconeWhatsApp from './IconeWhatsApp'
+import logo from '../assets/Logo.png'
+import { INSTAGRAMS } from '../content/site'
 
 export type LinkMenu = { id: string; texto: string }
 
-/** Barra fixa. O WhatsApp mora aqui: sempre à mão, sem cobrir a página. */
 export default function Cabecalho({ links }: { links: LinkMenu[] }) {
   const menu = useRef<HTMLDialogElement>(null)
   const fechar = () => menu.current?.close()
   const [rolou, setRolou] = useState(false)
   const atual = useSecaoAtual(links.map(l => l.id))
+  const progresso = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const aoRolar = () => setRolou(window.scrollY > 40)
+    const aoRolar = () => {
+      setRolou(window.scrollY > 40)
+      const total = document.documentElement.scrollHeight - window.innerHeight
+      if (progresso.current) progresso.current.style.scale = `${total ? window.scrollY / total : 0} 1`
+    }
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
     return () => window.removeEventListener('scroll', aoRolar)
   }, [])
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${rolou ? 'bg-noite' : ''}`}>
-      <div className="miolo flex h-[72px] items-center justify-between gap-3">
-        <a href="#inicio" className="flex min-h-11 shrink-0 items-center">
-          <img src={logo} alt="RACA Eventos, início" width={264} height={112} className="h-8 w-auto md:h-9" />
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-500 ${rolou ? 'border-white/10 bg-preto/70 backdrop-blur-xl' : 'border-transparent'}`}>
+      <div ref={progresso} aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-linear-to-r from-azul to-verde" />
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        <a href="#inicio" className="flex min-h-11 items-center">
+          <img src={logo} alt="RACA Eventos, início" className="h-8 w-auto" />
         </a>
-        <nav aria-label="Seções" className="ml-auto hidden items-center gap-7 text-base lg:flex">
+        <nav className="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-8">
           {links.map(l => (
-            <a key={l.id} href={`#${l.id}`} aria-current={atual === l.id ? 'location' : undefined} className="py-2.5 font-medium decoration-verde decoration-[3px] underline-offset-8 hover:underline aria-[current]:underline">{l.texto}</a>
+            <a key={l.id} href={`#${l.id}`} aria-current={atual === l.id ? 'location' : undefined} className="relative py-2.5 text-white/70 transition-colors aria-[current]:text-branco aria-[current]:after:scale-x-100 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-verde after:transition-transform hover:text-branco hover:after:scale-x-100">{l.texto}</a>
           ))}
+          <a href="#agende" className="botao min-h-11! px-5! text-sm!">Pedir orçamento</a>
         </nav>
-        <div className="flex items-center gap-2 lg:ml-5">
-          <a href={LINK_CONVERSA} target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp" className="botao min-h-11 px-4 text-base"><IconeWhatsApp />WhatsApp</a>
-          <button type="button" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} className="botao-linha text-base lg:hidden">Menu</button>
-        </div>
+        <button type="button" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} className="botao-contorno min-h-11! px-4! text-sm! md:hidden">Menu</button>
       </div>
 
       {/* dialog: fecha com Esc e prende o foco */}
-      <dialog ref={menu} aria-label="Menu" className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-noite p-0 text-branco">
-        <div className="miolo flex min-h-full flex-col pb-8">
-          <div className="flex h-[72px] shrink-0 items-center justify-end">
-            <button type="button" onClick={fechar} className="botao-linha text-base">Fechar</button>
+      <dialog ref={menu} aria-label="Menu" className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-preto p-0 text-branco">
+        <div className="relative flex min-h-full flex-col overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <div className="luz -left-40 top-16 size-96 bg-azul/50" />
+            <div className="luz -right-32 bottom-10 size-80 bg-verde/35 [animation-delay:-5s]" />
           </div>
-          {links.map(l => (
-            <a key={l.id} href={`#${l.id}`} onClick={fechar} className="flex min-h-14 items-center text-[clamp(1.75rem,9vw,2.75rem)] leading-none font-extrabold tracking-tight [font-stretch:125%] hover:text-verde">{l.texto}</a>
-          ))}
-          <a href="#agende" onClick={fechar} className="botao mt-6 self-start">Pedir orçamento</a>
-          <ul className="mt-auto flex flex-wrap gap-x-6 pt-8 text-base">
-            {INSTAGRAMS.map(i => <li key={i}><a href={`https://instagram.com/${i}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">@{i}</a></li>)}
-          </ul>
+          <div className="relative flex flex-1 flex-col gap-2 px-5 py-2.5">
+            <button type="button" onClick={fechar} className="botao-contorno min-h-11! self-end px-4! text-sm!">Fechar</button>
+            {links.map((l, i) => (
+              <a key={l.id} href={`#${l.id}`} onClick={fechar} aria-current={atual === l.id ? 'location' : undefined} className="palco-item palco-link font-titulo text-xl" style={{ '--atraso': `${i * 70}ms` } as React.CSSProperties}>{l.texto}</a>
+            ))}
+            <a href="#agende" onClick={fechar} className="palco-item botao mt-3 shrink-0" style={{ '--atraso': `${links.length * 70}ms` } as React.CSSProperties}>Pedir orçamento</a>
+            <ul className="palco-item mt-auto flex flex-wrap gap-x-6 pt-6" style={{ '--atraso': `${(links.length + 1) * 70}ms` } as React.CSSProperties}>
+              {INSTAGRAMS.map(i => (
+                <li key={i}><a href={`https://instagram.com/${i}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-cinza hover:text-branco">@{i}</a></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </dialog>
     </header>
