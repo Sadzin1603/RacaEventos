@@ -43,3 +43,6 @@ export function textoOrcamento(p: Pedido): string {
 export function linkOrcamento(p: Pedido): string {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoOrcamento(p))}`
 }
+
+/** Conversa direta, já com uma primeira mensagem. */
+export const LINK_CONVERSA = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá! Vi o site da RACA Eventos e quero pedir um orçamento.')}`
