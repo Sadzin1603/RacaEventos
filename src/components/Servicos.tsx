@@ -6,7 +6,7 @@ const SERVICOS: [string, string, Evento?][] = [
   ['Casamentos', 'Da cerimônia ao after, trilha personalizada que acompanha cada momento do seu grande dia.', 'Casamento'],
   ['Eventos corporativos', 'A atmosfera certa para confraternizações, lançamentos de produto e festas institucionais.', 'Evento corporativo'],
   ['Festas privadas', 'Sets construídos para a sua pista, com leitura de público e energia constante do início ao fim.', 'Festa privada'],
-  ['Open format', 'House, pop, funk, eletrônico e tudo que o momento pedir.'],
+  ['Open format', 'House, tech house, trance, pop, funk e tudo que o momento pedir.'],
 ]
 
 const EQUIPAMENTOS = [

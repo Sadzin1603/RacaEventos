@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import logo from '../assets/Logo.png'
-import foto from '../assets/abertura.jpg'
+import foto from '../assets/abertura-duo.jpg'
 import { GALERIA } from '../content/galeria'
 import { VIDEO_ABERTURA } from '../content/site'
 import { moverPalco, pararPalco, seguirMouse } from '../lib/efeitos'
@@ -15,12 +15,12 @@ export default function Abertura() {
   return (
     <section id="inicio" onMouseMove={seguirMouse} onPointerMove={moverPalco} onPointerLeave={pararPalco} className="relative flex min-h-svh flex-col overflow-hidden">
       {/* foto ou vídeo ao fundo */}
-      <div className="absolute inset-x-0 top-0 h-[68svh] overflow-hidden md:inset-y-0 md:left-[28%] md:h-full">
+      <div className="absolute inset-x-0 top-0 h-[68svh] overflow-hidden md:inset-y-0 md:left-[28%] md:h-full md:[mask-image:linear-gradient(to_right,transparent,#000_15%)]">
         <div className="palco-fundo absolute inset-0">
           {VIDEO_ABERTURA && !semMovimento ? (
             <video ref={video} aria-label="Cleo e Ruh tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
           ) : (
-            <img className="size-full object-cover object-[center_20%] [animation:zoom-lento_9s_ease-out_both]" src={foto} width={1373} height={1146} fetchPriority="high" alt="Cleo e Ruh atrás da mesa de som" />
+            <img className="size-full object-cover object-[center_30%] [animation:zoom-lento_9s_ease-out_both]" src={foto} width={1424} height={1640} fetchPriority="high" alt="Ruh e Cleo de óculos espelhados atrás da mesa de som" />
           )}
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-preto via-preto/10 to-preto/30" />
