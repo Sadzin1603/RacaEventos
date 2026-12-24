@@ -50,7 +50,7 @@ export default function Orcamento() {
           <div>
             <form onSubmit={enviar} data-revelar className="grid grid-cols-1 gap-5 rounded-3xl border border-white/10 bg-preto/60 p-5 backdrop-blur-md md:grid-cols-2 md:p-8">
               <label className={ROTULO}>Nome<input {...campo('nome')} required autoComplete="name" /></label>
-              <label className={ROTULO}>E-mail<input {...campo('email')} type="email" required autoComplete="email" /></label>
+              <label className={ROTULO}>E-mail (opcional)<input {...campo('email')} type="email" autoComplete="email" /></label>
               <fieldset className="min-w-0 md:col-span-2">
                 <legend className="mb-2">Tipo de evento</legend>
                 <div className="flex flex-wrap gap-2.5">
