@@ -11,7 +11,7 @@ const DJS = [
     texto: 'Sets em evolução constante, construídos com sensibilidade para o público. É a fundação que sustenta cada momento da noite.',
   },
   {
-    nome: 'DJ Ruzão',
+    nome: 'DJ Ruh',
     foto: ruzao,
     instagram: 'eai.djruh',
     frase: 'O pico de intensidade',

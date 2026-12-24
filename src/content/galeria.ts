@@ -11,7 +11,7 @@ export type Midia =
 
 /** A ordem daqui é a ordem na página. */
 export const GALERIA: Midia[] = [
-  { tipo: 'foto', src: festa, alt: 'Cleo e Ruzão juntos atrás da mesa de som', largura: 1440, altura: 1920 },
+  { tipo: 'foto', src: festa, alt: 'Cleo e Ruh juntos atrás da mesa de som', largura: 1440, altura: 1920 },
   { tipo: 'foto', src: palco, alt: 'O duo tocando com a bandeira da RACA na mesa', largura: 1066, altura: 1600 },
   { tipo: 'foto', src: equipamento, alt: 'Mãos mixando em uma controladora Pioneer DJ', largura: 1500, altura: 1000 },
   { tipo: 'foto', src: luzes, alt: 'Apresentação à noite com luzes azuis', largura: 1200, altura: 1600 },

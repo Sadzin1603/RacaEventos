@@ -18,9 +18,9 @@ export default function Abertura() {
       <div className="absolute inset-x-0 top-0 h-[68svh] overflow-hidden md:inset-y-0 md:left-[28%] md:h-full">
         <div className="palco-fundo absolute inset-0">
           {VIDEO_ABERTURA && !semMovimento ? (
-            <video ref={video} aria-label="Cleo e Ruzão tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
+            <video ref={video} aria-label="Cleo e Ruh tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
           ) : (
-            <img className="size-full object-cover object-[center_20%] [animation:zoom-lento_9s_ease-out_both]" src={foto} width={1373} height={1146} fetchPriority="high" alt="Cleo e Ruzão atrás da mesa de som" />
+            <img className="size-full object-cover object-[center_20%] [animation:zoom-lento_9s_ease-out_both]" src={foto} width={1373} height={1146} fetchPriority="high" alt="Cleo e Ruh atrás da mesa de som" />
           )}
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-preto via-preto/10 to-preto/30" />
@@ -39,7 +39,7 @@ export default function Abertura() {
       <div className="palco-conteudo relative mx-auto flex w-full max-w-6xl flex-1 flex-col">
         <img src={logo} alt="RACA Eventos" className="palco-logo entrada drop-shadow-[0_0_35px_rgb(91_116_255/.7)]" />
         <h1 className="palco-titulo">
-          <span className="entrada block [--atraso:.15s]">Cleo e Ruzão</span>
+          <span className="entrada block [--atraso:.15s]">Cleo e Ruh</span>
           <span className="entrada block [--atraso:.3s]">tocando na</span>
           <span className="entrada block [--atraso:.45s]"><span className="degrade">sua festa</span></span>
         </h1>
