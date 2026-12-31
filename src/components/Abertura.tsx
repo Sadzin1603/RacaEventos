@@ -21,18 +21,20 @@ export default function Abertura() {
             <video ref={video} aria-label="Cleo e Ruh tocando" className="size-full object-cover" src={VIDEO_ABERTURA} poster={foto} autoPlay muted loop playsInline onPlay={() => setPausado(false)} onPause={() => setPausado(true)} />
           ) : (
             <div className="lentes-foto">
-              <img className="size-full" src={foto} width={1424} height={1640} fetchPriority="high" alt="Ruh e Cleo de óculos espelhados atrás da mesa de som" />
+              <img className="size-full brightness-115 saturate-110" src={foto} width={1424} height={1640} fetchPriority="high" alt="Ruh e Cleo de óculos espelhados atrás da mesa de som" />
               <span aria-hidden className="lente lente-ruh" />
               <span aria-hidden className="lente lente-cleo" />
+              <span aria-hidden className="estrela estrela-ruh" />
+              <span aria-hidden className="estrela estrela-cleo" />
             </div>
           )}
         </div>
-        <div className="absolute inset-0 bg-linear-to-t from-preto via-preto/10 to-preto/30" />
-        <div className="absolute inset-0 hidden bg-linear-to-r from-preto via-preto/20 to-transparent md:block landscape:block" />
+        <div className="absolute inset-0 bg-linear-to-t from-preto via-transparent to-preto/20" />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-preto via-preto/20 to-transparent lg:block landscape:block" />
       </div>
 
       <div aria-hidden className="palco-luzes pointer-events-none absolute inset-0">
-        <div className="luz -left-32 top-10 size-96 bg-azul/60" />
+        <div className="luz -left-32 top-10 size-96 bg-azul/60 max-md:bg-azul/30" />
         <div className="luz -right-24 bottom-0 size-80 bg-verde/45 [animation-delay:-5s]" />
         <div className="feixe left-[30%]" />
         <div className="feixe left-[62%] [animation-delay:-3s] [filter:blur(14px)_hue-rotate(-70deg)]" />

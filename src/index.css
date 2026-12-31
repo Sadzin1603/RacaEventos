@@ -1,8 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Michroma&display=swap');
 @import 'tailwindcss';
 @import './styles/conversao.css';
 @import './styles/fotos.css';
 @import './styles/palco.css';
+@import './styles/secoes.css';
+
+/* reserva com a largura da Michroma, para o título não pular quando a fonte chega */
+@font-face {
+  font-family: 'Michroma reserva';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 140%;
+  ascent-override: 83%;
+  descent-override: 19%;
+  line-gap-override: 0%;
+}
 
 @theme {
   --color-preto: #000000;
@@ -11,15 +21,14 @@
   --color-verde: #16c784;
   --color-cinza: #a7abb8;
   --color-linha: #23262f;
-  --font-titulo: 'Michroma', sans-serif;
+  --font-titulo: 'Michroma', 'Michroma reserva', sans-serif;
   --font-sans: 'Archivo', sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { background: var(--color-preto); color: var(--color-branco); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--font-titulo); font-weight: 400; text-wrap: balance; }
-  section[id] { scroll-margin-top: 72px; }
   :focus-visible { outline: 2px solid var(--color-verde); outline-offset: 3px; }
   ::selection { background: var(--color-azul); }
 }
@@ -42,8 +51,8 @@
 }
 
 @layer components {
-  /* botões: degradê das lentes, brilho que atravessa */
-  .botao { @apply relative isolate overflow-hidden rounded-full; background: linear-gradient(110deg, var(--color-azul), #0a8fc4 60%, #0c9c6a); box-shadow: 0 8px 30px -8px rgb(43 75 255 / .8); transition: transform .25s, box-shadow .25s; }
+  /* botões: degradê das lentes (tons que seguram o texto branco em AA), brilho que atravessa */
+  .botao { @apply relative isolate overflow-hidden rounded-full; background: linear-gradient(110deg, var(--color-azul), #0879a8 60%, #0a825a); box-shadow: 0 8px 30px -8px rgb(43 75 255 / .8); transition: transform .25s, box-shadow .25s; }
   .botao:hover { transform: translateY(-3px); box-shadow: 0 14px 40px -6px rgb(22 199 132 / .8); }
   .botao::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%); translate: -110% 0; transition: translate .6s; }
   .botao:hover::after { translate: 110% 0; }
@@ -51,6 +60,7 @@
   .botao-contorno:hover { transform: translateY(-3px); background: rgb(255 255 255 / .08); }
 
   .degrade { background: linear-gradient(100deg, #5b74ff, #22d3ee, var(--color-verde), #5b74ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: correr-cor 7s linear infinite; }
+  .degrade.palco-parado { animation-play-state: paused; }
 
   /* cartão com borda que acende */
   .vidro { @apply relative overflow-hidden rounded-2xl border border-white/10; background: linear-gradient(160deg, rgb(255 255 255 / .07), rgb(255 255 255 / .02)); transition: transform .35s, border-color .35s, box-shadow .35s; }

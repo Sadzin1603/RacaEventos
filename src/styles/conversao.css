@@ -1,26 +1,57 @@
 /* estilos: conversao */
 @layer components {
+  /* formulário: cabe mais dele na primeira tela */
+  @media (min-width: 64rem) { .secao.conv-secao { padding-top: 3.5rem; } }
+
+  /* campos com borda visível no preto (3:1); o seletor duplo vence o .campo do index.css */
+  .conv-form .campo { min-height: 3.375rem; border-color: rgb(255 255 255 / .45); background-color: rgb(255 255 255 / .08); }
+  .conv-form .campo:hover { border-color: rgb(255 255 255 / .7); }
+  .conv-form .campo:focus { border-color: #7d92ff; box-shadow: 0 0 0 4px rgb(43 75 255 / .45), 0 8px 28px -10px var(--color-azul); }
+  .conv-form .campo[aria-invalid] { border-color: #ff8a95; }
+  .conv-erro { display: block; margin-top: .25rem; font-size: .875rem; color: #ff9da6; }
+
   /* tipo de evento: o rádio fica invisível por cima do chip */
+  .conv-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+  @media (min-width: 40rem) { .conv-chips { display: flex; flex-wrap: wrap; } }
   .conv-chip { position: relative; display: flex; }
   .conv-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-  .conv-chip span { display: flex; align-items: center; min-height: 3rem; padding: .5rem .85rem; pointer-events: none; border: 1px solid rgb(255 255 255 / .2); border-radius: 9999px; background: rgb(255 255 255 / .05); transition: transform .25s, border-color .25s; }
-  @media (min-width: 48rem) { .conv-chip span { padding-inline: 1.15rem; } }
-  .conv-chip:hover span { transform: translateY(-2px); border-color: rgb(255 255 255 / .6); }
+  .conv-chip span { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 3rem; padding: .35rem .75rem; text-align: center; line-height: 1.2; pointer-events: none; border: 1px solid rgb(255 255 255 / .45); border-radius: 9999px; background: rgb(255 255 255 / .06); transition: transform .25s, border-color .25s; }
+  .conv-chips[data-erro] span { border-color: #ff8a95; }
+  .conv-chip:hover span { transform: translateY(-2px); border-color: rgb(255 255 255 / .75); }
   .conv-chip input:checked + span { border-color: var(--color-verde); background: linear-gradient(110deg, color-mix(in srgb, var(--color-azul) 85%, #000), color-mix(in srgb, var(--color-verde) 40%, #000)); box-shadow: 0 8px 26px -8px var(--color-azul); animation: conv-marcar .35s ease-out; }
   .conv-chip input:focus-visible + span { outline: 2px solid var(--color-verde); outline-offset: 3px; }
 
-  /* prévia da mensagem */
-  .conv-balao-area { position: relative; isolation: isolate; }
-  .conv-balao-area::before { content: ''; position: absolute; inset: 10% 5%; z-index: -1; border-radius: 9999px; background: linear-gradient(110deg, var(--color-azul), var(--color-verde)); filter: blur(28px); opacity: .25; animation: conv-respirar 4s ease-in-out infinite alternate; }
-  .conv-balao { padding: .9rem 1.1rem; border: 1px solid rgb(255 255 255 / .14); border-radius: 1.25rem 1.25rem .25rem 1.25rem; background: linear-gradient(150deg, color-mix(in srgb, var(--color-azul) 45%, #000), color-mix(in srgb, var(--color-verde) 30%, #000)); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* campos extras recolhidos */
+  .conv-detalhes summary { display: flex; min-height: 2.75rem; cursor: pointer; list-style: none; align-items: center; gap: .75rem; font-weight: 500; }
+  .conv-detalhes summary::-webkit-details-marker { display: none; }
+  .conv-detalhes summary::before { content: '+'; display: flex; width: 1.75rem; height: 1.75rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 9999px; background: linear-gradient(140deg, var(--color-azul), #0c9c6a); box-shadow: 0 0 16px -2px var(--color-azul); font-size: 1.25rem; line-height: 1; transition: transform .25s; }
+  .conv-detalhes[open] summary::before { transform: rotate(45deg); }
+
+  .conv-enviado { padding: .85rem 1rem 0; border: 1px solid var(--color-verde); border-radius: 1rem; background: color-mix(in srgb, var(--color-verde) 14%, #000); box-shadow: 0 10px 32px -12px var(--color-verde); animation: conv-chegar .45s cubic-bezier(.2,.7,.2,1) both; }
+
+  /* prévia em forma de conversa */
+  .conv-conversa { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid rgb(255 255 255 / .12); border-radius: 1.5rem; background: rgb(0 0 0 / .65); box-shadow: 0 30px 80px -40px var(--color-azul); }
+  .conv-avatar { display: flex; width: 2.75rem; height: 2.75rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 9999px; font-family: var(--font-titulo); background: linear-gradient(140deg, var(--color-azul), #0c9c6a); box-shadow: 0 0 20px -4px var(--color-verde); }
+  .conv-papel { display: flex; min-height: 16rem; flex: 1; flex-direction: column; justify-content: flex-end; gap: 1rem; padding: 1.25rem 1rem; background: radial-gradient(circle, rgb(255 255 255 / .09) 1px, transparent 1.5px) 0 0 / 18px 18px, radial-gradient(90% 60% at 100% 100%, rgb(22 199 132 / .28), transparent), radial-gradient(90% 60% at 0 0, rgb(43 75 255 / .32), transparent); }
+  .conv-papel { position: relative; isolation: isolate; overflow: hidden; }
+  .conv-papel::before { content: ''; position: absolute; right: -10%; bottom: -5%; width: 75%; height: 45%; z-index: -1; pointer-events: none; border-radius: 9999px; background: linear-gradient(110deg, var(--color-azul), var(--color-verde)); filter: blur(36px); opacity: .25; animation: conv-respirar 4s ease-in-out infinite alternate; }
+  .conv-papel.palco-parado::before { animation-play-state: paused; }
+  .conv-dica { align-self: center; margin-bottom: auto; padding: .4rem .9rem; border-radius: .75rem; text-align: center; font-size: .875rem; color: var(--color-cinza); background: rgb(0 0 0 / .6); }
+  .conv-balao { position: relative; align-self: flex-end; min-width: 0; max-width: 92%; padding: .75rem 1rem; border-radius: 1.1rem 1.1rem .25rem 1.1rem; background: linear-gradient(150deg, color-mix(in srgb, var(--color-azul) 30%, #04352a), color-mix(in srgb, var(--color-verde) 45%, #000)); box-shadow: 0 10px 30px -12px rgb(22 199 132 / .8); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 
   @media (min-width: 64rem) {
-    .conv-balao { max-height: max(8rem, calc(100dvh - 19rem)); overflow-y: auto; }
+    .conv-balao { max-height: 22rem; overflow-y: auto; }
   }
+
+  /* menu do celular: a página não rola por trás */
+  :root:has(.conv-menu[open]) { overflow: hidden; }
 
   /* chamada dos serviços */
   .conv-pedir-seta { transition: transform .25s; }
   .conv-pedir:hover .conv-pedir-seta, .conv-pedir:focus-visible .conv-pedir-seta { transform: translateX(4px); }
+
+  /* botão flutuante menor e mais no canto, para cobrir menos; o a.zap vence o index.css */
+  a.zap { width: 3rem; height: 3rem; right: .5rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); }
 
   /* rótulo do botão flutuante, só em telas grandes */
   .conv-zap-texto { display: none; }
@@ -32,4 +63,5 @@
 }
 
 @keyframes conv-marcar { 50% { transform: scale(1.07); } }
-@keyframes conv-respirar { to { opacity: .5; transform: scale(1.08); } }
+@keyframes conv-chegar { from { opacity: 0; translate: 0 12px; } }
+@keyframes conv-respirar { to { opacity: .55; transform: scale(1.12); } }

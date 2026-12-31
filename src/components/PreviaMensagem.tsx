@@ -10,20 +10,27 @@ export default function PreviaMensagem({ pedido }: { pedido: Pedido }) {
     if (pedido.mensagem && balao.current) balao.current.scrollTop = balao.current.scrollHeight
   }, [pedido.mensagem])
 
+  const vazio = !Object.values(pedido).some(v => v.trim())
+
   return (
-    <div className="rounded-3xl border border-white/10 bg-preto/60 p-5 backdrop-blur-md md:p-6">
-      <div className="mb-4 flex items-end justify-between gap-4">
-        <h3 className="text-base">Sua mensagem</h3>
+    <div className="conv-conversa">
+      <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+        <span aria-hidden className="conv-avatar">C</span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm">Sua mensagem</h3>
+          <p className="text-sm text-cinza">para o DJ Cleo</p>
+        </div>
         <div aria-hidden className="equalizador h-5!">
           {[0, 1, 2, 3, 4].map(n => <i key={n} style={{ animationDelay: `-${n * 170}ms` }} />)}
         </div>
       </div>
-      <div className="conv-balao-area">
+      <div className="conv-papel">
+        {vazio && <p className="conv-dica">Preencha o formulário e a mensagem se monta aqui</p>}
         <div ref={balao} tabIndex={0} role="group" aria-label="Prévia da mensagem" className="conv-balao">
           {textoOrcamento(pedido)}
         </div>
       </div>
-      <p className="mt-4 text-sm text-cinza">É esse texto que abre no seu WhatsApp.</p>
+      <p className="border-t border-white/10 px-5 py-3 text-sm text-cinza">É esse texto que abre no seu WhatsApp.</p>
     </div>
   )
 }

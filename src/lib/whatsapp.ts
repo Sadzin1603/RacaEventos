@@ -31,12 +31,13 @@ export function textoOrcamento(p: Pedido): string {
     ['Local', p.local],
     ['Convidados', p.convidados],
   ]
+    .map(([k, v]) => [k, v.trim()])
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}: ${v}`)
   return [
     'Olá! Quero pedir um orçamento.',
     ...(linhas.length ? ['', ...linhas] : []),
-    ...(p.mensagem ? ['', p.mensagem] : []),
+    ...(p.mensagem.trim() ? ['', p.mensagem.trim()] : []),
   ].join('\n')
 }
 

@@ -32,8 +32,10 @@ export default function App() {
 
   return (
     <>
+      {/* primeiro Tab da página: pula o menu */}
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed! focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-azul focus:px-5! focus:py-3!">Pular para o conteúdo</a>
       <Cabecalho links={links} />
-      <main>
+      <main id="conteudo" tabIndex={-1} className="outline-none">
         <Abertura />
         <Faixas />
         {GALERIA.length > 0 && <Galeria />}

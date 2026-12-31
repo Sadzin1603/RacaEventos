@@ -16,6 +16,16 @@ function Video({ id, titulo }: { id: string; titulo: string }) {
   )
 }
 
+/** Fotos seguidas formam um mosaico; cada vídeo ocupa a largura toda. */
+const BLOCOS = GALERIA.reduce<Midia[][]>((blocos, m) => {
+  const ultimo = blocos[blocos.length - 1]
+  if (m.tipo === 'foto' && ultimo?.[0].tipo === 'foto') ultimo.push(m)
+  else blocos.push([m])
+  return blocos
+}, [])
+
+const BARRAS = [55, 90, 40, 100, 65, 80, 35]
+
 export default function Galeria() {
   const janela = useRef<HTMLDialogElement>(null)
   const tira = useRef<HTMLDivElement>(null)
@@ -66,37 +76,64 @@ export default function Galeria() {
   }
 
   return (
-    <section id="galeria" className="secao">
-      <h2 className="titulo" data-revelar>Na <span className="degrade">pista</span></h2>
-      <div className="columns-2 gap-3 md:columns-3">
-        {GALERIA.map((m, i) => (
-          <div key={m.tipo === 'foto' ? m.src : m.id} className={`mb-3 break-inside-avoid ${m.tipo === 'youtube' ? '[column-span:all]' : ''}`} data-revelar style={{ '--atraso': `${(i % 3) * 0.12}s` } as React.CSSProperties}>
-            {m.tipo === 'youtube' ? (
-              <Video id={m.id} titulo={m.titulo} />
-            ) : (
-              <button
-                type="button"
-                className="foto block w-full cursor-zoom-in"
-                onClick={e => {
-                  origem.current = e.currentTarget
-                  setIndice(fotos.indexOf(m))
-                  janela.current?.showModal()
-                }}
-              >
-                <img src={m.src} alt={m.alt} width={m.largura} height={m.altura} loading="lazy" className="h-auto w-full" />
-                <span className="fotos-legenda" aria-hidden>
-                  <span className="fotos-legenda-texto">{m.alt}</span>
-                  <span className="fotos-lupa">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <circle cx="10.5" cy="10.5" r="6.5" />
-                      <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
-                    </svg>
-                  </span>
-                </span>
-              </button>
-            )}
+    <section id="galeria" className="relative overflow-hidden">
+      <div aria-hidden className="fotos-luzes">
+        <div className="luz -left-40 top-10 size-[30rem] bg-azul/30" />
+        <div className="luz -right-32 bottom-0 size-[26rem] bg-verde/25 [animation-delay:-5s]" />
+        <div className="feixe left-[8%] opacity-50" />
+        <div className="feixe left-[76%] [animation-delay:-3s] [filter:blur(14px)_hue-rotate(-70deg)]" />
+        <div className="fotos-particulas opacity-40" />
+      </div>
+
+      <div className="secao relative">
+        <div className="mb-10 flex items-end justify-between gap-4" data-revelar>
+          <h2 className="titulo !mb-0">Na <span className="degrade">pista</span></h2>
+          <div aria-hidden className="equalizador shrink-0">
+            {BARRAS.map((altura, i) => <i key={i} style={{ height: `${altura}%`, animationDelay: `${-i * 0.23}s` }} />)}
           </div>
-        ))}
+        </div>
+
+        <div className="grid gap-3">
+          {BLOCOS.map(bloco => {
+            const [primeiro] = bloco
+            if (primeiro.tipo === 'youtube')
+              return (
+                <div key={primeiro.id} data-revelar>
+                  <Video id={primeiro.id} titulo={primeiro.titulo} />
+                </div>
+              )
+            return (
+              <div key={primeiro.src} className="fotos-mosaico">
+                <div className="fotos-grade">
+                  {bloco.map((m, i) => m.tipo === 'foto' && (
+                    <div key={m.src} data-revelar style={{ '--atraso': `${(i % 4) * 0.1}s` } as React.CSSProperties}>
+                      <button
+                        type="button"
+                        className="foto fotos-tom block size-full cursor-zoom-in"
+                        onClick={e => {
+                          origem.current = e.currentTarget
+                          setIndice(fotos.indexOf(m))
+                          janela.current?.showModal()
+                        }}
+                      >
+                        <img src={m.src} alt={m.alt} width={m.largura} height={m.altura} loading="lazy" className="size-full object-cover object-[50%_35%]" />
+                        <span className="fotos-legenda" aria-hidden>
+                          <span className="fotos-legenda-texto">{m.alt}</span>
+                          <span className="fotos-lupa">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                              <circle cx="10.5" cy="10.5" r="6.5" />
+                              <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
+                            </svg>
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
 
       <dialog
@@ -122,6 +159,7 @@ export default function Galeria() {
         className="fotos-janela m-auto h-[94dvh] max-h-[60rem] w-[94vw] max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-preto p-0 text-branco backdrop:bg-preto/90 backdrop:backdrop-blur-sm"
       >
         <div className="relative flex h-full flex-col">
+          {aberta && <img key={aberta.src} src={aberta.src} alt="" aria-hidden className="fotos-ambiente" />}
           <div className="relative min-h-0 flex-1" onClick={e => e.target === e.currentTarget && fechar()}>
             {aberta && <img key={aberta.src} src={aberta.src} alt={aberta.alt} className="entrada absolute inset-0 m-auto max-h-full max-w-full object-contain" />}
             {varias && (
@@ -132,7 +170,7 @@ export default function Galeria() {
             )}
           </div>
 
-          {aberta && <p aria-hidden className="shrink-0 px-4 py-2 text-center text-sm leading-snug">{aberta.alt}</p>}
+          {aberta && <p aria-hidden className="relative shrink-0 px-4 py-2 text-center text-sm leading-snug">{aberta.alt}</p>}
 
           {varias && aberta && (
             <div ref={tira} className="fotos-tira">

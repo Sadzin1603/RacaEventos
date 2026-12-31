@@ -8,6 +8,10 @@
     <link rel="canonical" href="https://www.racaeventos.com.br/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- fontes aqui, e não em @import no CSS, para começarem a baixar antes -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Michroma&display=swap" />
+    <!-- foto da abertura: o Vite troca o caminho pelo arquivo final -->
+    <link rel="preload" as="image" href="/src/assets/abertura-duo.jpg" fetchpriority="high" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -23,17 +27,21 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": "MusicGroup",
         "name": "RACA Eventos",
+        "description": "DJs de São Paulo e região para casamentos, festas privadas e eventos de empresa.",
         "url": "https://www.racaeventos.com.br/",
         "image": "https://www.racaeventos.com.br/og.jpg",
         "telephone": "+5511958033749",
-        "areaServed": "São Paulo",
-        "sameAs": [
-          "https://instagram.com/racaeventossp",
-          "https://instagram.com/djcleoosilva",
-          "https://instagram.com/eai.djruh"
-        ]
+        "areaServed": "São Paulo e região",
+        "logo": "https://www.racaeventos.com.br/images/logo.webp",
+        "foundingDate": "2023",
+        "genre": ["House", "Tech House", "Trance", "Pop", "Funk"],
+        "member": [
+          { "@type": "Person", "name": "DJ Cleo", "sameAs": "https://instagram.com/djcleoosilva" },
+          { "@type": "Person", "name": "DJ Ruh", "sameAs": "https://instagram.com/eai.djruh" }
+        ],
+        "sameAs": ["https://instagram.com/racaeventossp"]
       }
     </script>
   </head>

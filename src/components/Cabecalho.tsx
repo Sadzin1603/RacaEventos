@@ -12,6 +12,14 @@ export default function Cabecalho({ links }: { links: LinkMenu[] }) {
   const atual = useSecaoAtual(links.map(l => l.id))
   const progresso = useRef<HTMLDivElement>(null)
 
+  // o menu é só do celular: se a tela alargar, fecha
+  useEffect(() => {
+    const larga = window.matchMedia('(min-width: 48rem)')
+    const aoMudar = () => larga.matches && menu.current?.close()
+    larga.addEventListener('change', aoMudar)
+    return () => larga.removeEventListener('change', aoMudar)
+  }, [])
+
   useEffect(() => {
     const aoRolar = () => {
       setRolou(window.scrollY > 40)
@@ -40,7 +48,7 @@ export default function Cabecalho({ links }: { links: LinkMenu[] }) {
       </div>
 
       {/* dialog: fecha com Esc e prende o foco */}
-      <dialog ref={menu} aria-label="Menu" className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-preto p-0 text-branco">
+      <dialog ref={menu} aria-label="Menu" className="conv-menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-preto p-0 text-branco">
         <div className="relative flex min-h-full flex-col overflow-hidden">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="luz -left-40 top-16 size-96 bg-azul/50" />
